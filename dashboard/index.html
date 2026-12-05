@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchfield — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>LAUNCHFIELD</h1>
+      <p>Token launch radar &middot; protocols that record no token yet, priced from the snapshot itself</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="stats" id="stats" aria-label="Radar summary"></section>
+
+<section class="model" aria-label="Value model">
+  <div class="model-title">HOW A LAUNCH IS PRICED</div>
+  <div class="formula">
+    <strong>implied value</strong><span>=</span><em>TVL</em><span>&times;</span>
+    <em>category multiple</em><span>&times;</span><em>momentum</em><span>&times;</span>
+    <em>seasoning</em><span>&times;</span><em>breadth</em>
+  </div>
+  <p id="model-note"></p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="Protocol, slug or chain&hellip;" autocomplete="off">
+  </label>
+  <label>Category <select id="cat"></select></label>
+  <label>Signal tier <select id="tier">
+    <option value="">All tiers</option><option>Prime</option><option>Strong</option>
+    <option>Watch</option><option>Early</option>
+  </select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Sort by <select id="sort">
+    <option value="rank">Implied value</option>
+    <option value="signal">Signal score</option>
+    <option value="tvl">TVL</option>
+    <option value="change">7-day growth</option>
+    <option value="age">Longest running</option>
+    <option value="name">Name A&ndash;Z</option>
+  </select></label>
+  <button id="watch-toggle" type="button" aria-pressed="false">Watchlist only</button>
+  <div class="count" id="count"></div>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="board-head">
+      <span class="c-rank">#</span><span class="c-name">Protocol</span>
+      <span class="c-value">Implied launch value</span><span class="c-tvl">TVL</span>
+      <span class="c-chg">7d</span><span class="c-age">Running</span>
+      <span class="c-sig">Signal</span>
+    </div>
+    <div id="rows"></div>
+    <div id="empty" class="empty" hidden>No protocol matches those filters. Loosen one and the field comes back.</div>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<footer>
+  <p>Snapshot: DefiLlama protocol data as recorded in the sealed input. &ldquo;Records no token&rdquo;
+  means the snapshot carries no gecko id and no symbol for the protocol &mdash; it is a record, not
+  proof that no token exists. Implied values are this radar&rsquo;s own claim about what a launch
+  would be worth if the record stayed as it is; they predict neither whether nor when a token is
+  issued. Farming always risks the capital deployed: size positions so a total loss is survivable.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
